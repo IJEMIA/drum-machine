@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chispa Drum Machine — Caja de ritmos en el navegador</title>
+<meta name="description" content="Drum machine web: secuenciador de 16 pasos, 8 sonidos sintetizados con Web Audio API, presets, swing y BPM. Sin descargas ni muestras externas.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div>
+      <h1>🥁 Chispa <span>Drum Machine</span></h1>
+      <p class="subtitle">Caja de ritmos en el navegador · 8 sonidos · 16 pasos · sin muestras, todo sintetizado con Web Audio API</p>
+    </div>
+    <div class="badge">BPM <strong id="bpmBadge">120</strong></div>
+  </header>
+
+  <section class="transport" aria-label="Controles principales">
+    <button id="playBtn" class="btn-play" type="button">▶ Reproducir</button>
+    <button id="stopBtn" class="btn-ghost" type="button">■ Parar</button>
+    <label class="control">
+      <span>Tempo</span>
+      <input id="bpm" type="range" min="60" max="200" value="120" step="1">
+      <output id="bpmValue" for="bpm">120 BPM</output>
+    </label>
+    <label class="control">
+      <span>Swing</span>
+      <input id="swing" type="range" min="0" max="60" value="0" step="1">
+      <output id="swingValue" for="swing">0%</output>
+    </label>
+    <label class="control">
+      <span>Volumen</span>
+      <input id="volume" type="range" min="0" max="100" value="80" step="1">
+      <output id="volumeValue" for="volume">80%</output>
+    </label>
+  </section>
+
+  <section class="presets" aria-label="Patrones y acciones">
+    <span class="label">Patrones:</span>
+    <button class="chip" data-preset="rock" type="button">Rock</button>
+    <button class="chip" data-preset="hiphop" type="button">Hip Hop</button>
+    <button class="chip" data-preset="techno" type="button">Techno</button>
+    <button class="chip" data-preset="dembow" type="button">Dembow</button>
+    <button class="chip" data-preset="cumbia" type="button">Cumbia</button>
+    <span class="sep"></span>
+    <button id="randomBtn" class="btn-ghost" type="button">🎲 Aleatorio</button>
+    <button id="clearBtn" class="btn-ghost" type="button">🧹 Limpiar</button>
+    <button id="saveBtn" class="btn-ghost" type="button">💾 Guardar</button>
+    <button id="loadBtn" class="btn-ghost" type="button">📂 Cargar</button>
+  </section>
+
+  <section class="pads" aria-label="Pads para tocar en vivo">
+    <p class="section-title">Toca en vivo — teclas <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd></p>
+    <div id="padRow" class="pad-row"></div>
+  </section>
+
+  <section class="sequencer-wrap" aria-label="Secuenciador">
+    <p class="section-title">Secuenciador — 16 pasos · haz clic en las casillas para activarlas · <span class="muted">M = silenciar pista</span></p>
+    <div class="step-numbers" aria-hidden="true"></div>
+    <div id="sequencer" class="sequencer"></div>
+    <p class="hint">Consejo: pulsa <strong>Espacio</strong> para reproducir / pausar. El patrón se guarda automáticamente en este navegador.</p>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con HTML, CSS y JavaScript puro · Los sonidos se generan al momento, no hay archivos de audio · <a href="https://github.com/IJEMIA/drum-machine">Ver en GitHub</a></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
